@@ -15,11 +15,14 @@
 ##############################################################################
 '''Unified SSH client for IBM Storage Virtualize Family Storage'''
 
+import os
+import sys
+
 try:
     from StringIO import StringIO
 except ImportError:
     from io import StringIO
-import pkg_resources
+
 from logging import getLogger
 import pysvc.errors as ce
 from pysvc.messages import UnifiedMessages
@@ -253,11 +256,13 @@ def device_type_alias(device, version):
 
 
 def get_cli_spec(device, version):
-    # pylint: disable-msg=E1101
-    return pkg_resources.resource_stream(
-        __name__, '%s-%s.xml' %
-        device_type_alias(
-            device, version))
+    filename = '%s-%s.xml' % device_type_alias(device, version)
+
+    if sys.version_info >= (3, 9):
+        from importlib import resources
+        return resources.files(__package__).joinpath(filename).open('rb')
+
+    return open(os.path.join(os.path.dirname(__file__), filename), 'rb')
 
 
 def canonical_version(data):
