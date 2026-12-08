@@ -63,7 +63,7 @@ try:
 except Exception:
     pass
 
-version_tuple = (2, 0, 4)
+version_tuple = (2, 0, 5)
 
 
 def get_version_string():
